@@ -22,10 +22,16 @@ pub struct ScryptKdfParams {
 impl ScryptKdfParams {
     pub const BLOCK_SIZE: u32 = 8;
 
-    pub const FAST_LOG_N: u32 = 4096;
+    /// Raw N value (number of iterations) for the fast (development/testing) scrypt preset.
+    /// The `From<ScryptKdfParams>` conversion applies `ilog2` to derive the log_n parameter
+    /// required by `scrypt::Params::new`.
+    pub const FAST_N: u32 = 4096;
     pub const FAST_PARALLELISM: u32 = 6;
 
-    pub const SECURE_LOG_N: u32 = 262144;
+    /// Raw N value (number of iterations) for the secure (production) scrypt preset.
+    /// The `From<ScryptKdfParams>` conversion applies `ilog2` to derive the log_n parameter
+    /// required by `scrypt::Params::new`.
+    pub const SECURE_N: u32 = 262144;
     pub const SECURE_PARALLELISM: u32 = 1;
 }
 
@@ -52,7 +58,7 @@ impl Kdf for ScryptKdf {
 
     fn fast(mut rng: impl CryptoRngCore) -> Self {
         Self::new(Self::Params {
-            n: ScryptKdfParams::FAST_LOG_N,
+            n: ScryptKdfParams::FAST_N,
             r: ScryptKdfParams::BLOCK_SIZE,
             p: ScryptKdfParams::FAST_PARALLELISM,
             dklen: 32,
@@ -62,7 +68,7 @@ impl Kdf for ScryptKdf {
 
     fn secure(mut rng: impl CryptoRngCore) -> Self {
         Self::new(Self::Params {
-            n: ScryptKdfParams::SECURE_LOG_N,
+            n: ScryptKdfParams::SECURE_N,
             r: ScryptKdfParams::BLOCK_SIZE,
             p: ScryptKdfParams::SECURE_PARALLELISM,
             dklen: 32,
