@@ -160,18 +160,18 @@ impl<KDF: Kdf> Cipher for Aes128CtrCipher<KDF> {
         );
         let mac = hasher.finalize().as_ref().to_vec();
 
-        Self::apply_xor(
-            self.params.iv.as_slice(),
-            cipher_key[..AES128CTR_KEY_LEN].try_into().unwrap(),
-            self.data.as_mut_slice(),
-        );
-
         if self.mac != mac {
             return Err(Aes128CtrCipherError::MacMismatch {
                 expected: self.mac.encode_hex_with_prefix(),
                 found: mac.encode_hex_with_prefix(),
             });
         }
+
+        Self::apply_xor(
+            self.params.iv.as_slice(),
+            cipher_key[..AES128CTR_KEY_LEN].try_into().unwrap(),
+            self.data.as_mut_slice(),
+        );
 
         Ok(self)
     }
