@@ -62,16 +62,64 @@ impl Ord for CPU {
 impl CPUModel {
     pub fn specs(&self) -> &CPUSpecs {
         match self {
+            Self::IntelI3 => {
+                &CPUSpecs {
+                    cores: 4,
+                    clock_rate: 3_400_000_000,
+                }
+            }
+            Self::Ryzen3 => {
+                &CPUSpecs {
+                    cores: 4,
+                    clock_rate: 3_600_000_000,
+                }
+            }
+            Self::IntelI5 => {
+                &CPUSpecs {
+                    cores: 6,
+                    clock_rate: 3_600_000_000,
+                }
+            }
+            Self::Ryzen5 => {
+                &CPUSpecs {
+                    cores: 6,
+                    clock_rate: 3_700_000_000,
+                }
+            }
+            Self::IntelI7 => {
+                &CPUSpecs {
+                    cores: 8,
+                    clock_rate: 3_600_000_000,
+                }
+            }
             Self::Ryzen7 => {
                 &CPUSpecs {
                     cores: 8,
                     clock_rate: 3_800_000_000,
                 }
             }
-            _ => {
+            Self::IntelI9 => {
                 &CPUSpecs {
-                    cores: 8,
-                    clock_rate: 3_800_000_000,
+                    cores: 16,
+                    clock_rate: 3_500_000_000,
+                }
+            }
+            Self::IntelXeon => {
+                &CPUSpecs {
+                    cores: 16,
+                    clock_rate: 2_600_000_000,
+                }
+            }
+            Self::Threadripper => {
+                &CPUSpecs {
+                    cores: 32,
+                    clock_rate: 3_500_000_000,
+                }
+            }
+            Self::EPYC => {
+                &CPUSpecs {
+                    cores: 64,
+                    clock_rate: 2_800_000_000,
                 }
             }
         }
